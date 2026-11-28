@@ -1,17 +1,44 @@
-"""Tópico 4: ruído em FM. Execute com --sem-janelas para apenas salvar.
+"""
+Tópico 4 - Desempenho da modulação FM na presença de ruído AWGN.
 
-O CSV preserva a previsão corrigida em toda a grade original; sua validade
-acima do limiar é indicada nos gráficos. Importar este módulo não simula.
+Utiliza o demodulador discriminador implementado no tópico 3.
+
+Parâmetros:
+    Frequência de amostragem: 192 kHz
+    Frequência da portadora: 40 kHz
+    Frequência da mensagem: 1 kHz
+    Índices de modulação: beta = 1 e 5
+
+Metodologia:
+    - Validação da demodulação sem ruído.
+    - Adição de ruído AWGN e filtragem pela banda de Carson.
+    - Comparação entre SNR teórica e experimental.
+    - Varredura de SNR de -10 a 35 dB.
+    - Identificação do efeito limiar.
+    - Análise da influência da distorção dos filtros.
+
+Execução:
+    python topico4.py
+    python topico4.py --sem-janelas
+
+Dependências:
+    NumPy, SciPy e Matplotlib.
+
+Resultados:
+    resultados/topico4/
+
+A previsão teórica corrigida é aplicável acima do limiar.
+Os CSVs preservam os valores em toda a faixa simulada.
 """
 import argparse
 from pathlib import Path
 
 import numpy as np
-from scipy.signal import hilbert
+from topico3 import demodular_discriminador
 
 # Parâmetros originais (Hz, segundos e amplitudes).
-fs = 500_000
-fc = 30_000
+fs = 192_000
+fc = 40_000
 fm = 1_000
 T = 1.0
 Ac = 1.0
@@ -24,43 +51,6 @@ def modular_fm(t, fc, fm, beta, Ac):
     fase += beta * np.sin(2 * np.pi * fm * t)
 
     return Ac * np.cos(fase)
-
-def derivar(sinal, fs):
-
-    frequencias = np.fft.fftfreq(len(sinal), d=1/fs)
-    espectro = np.fft.fft(sinal)
-
-    derivada = np.fft.ifft(
-        1j * 2 * np.pi * frequencias * espectro
-    )
-
-    return np.real(derivada)
-
-def demodular_fm(sinal, fs, fc, fm, beta, Ac):
-
-    # Limitador de amplitude
-    sinal_analitico = np.asarray(hilbert(sinal))
-
-    amplitude = np.maximum(
-        np.abs(sinal_analitico), 1e-12
-    )
-
-    sinal_limitado = Ac * np.real(
-        sinal_analitico / amplitude
-    )
-
-    # Derivada do sinal
-    derivada = derivar(sinal_limitado, fs)
-
-    # Detector de envelope
-    envelope = np.abs(np.asarray(hilbert(derivada)))
-
-    # Remoção da componente DC e correção do ganho
-    mensagem_recuperada = (
-        envelope / (2 * np.pi * Ac) - fc
-    ) / (beta * fm)
-
-    return mensagem_recuperada
 
 def filtro_passa_faixa(sinal, fs, fc, largura_banda):
 
@@ -110,20 +100,6 @@ def adicionar_awgn(rng, sinal, fs, fc, largura_banda, snr_db):
 
     return sinal_recebido, snr_real
 
-def filtro_passa_baixas(sinal, fs, frequencia_corte):
-
-    frequencias = np.fft.fftfreq(len(sinal), d=1/fs)
-
-    espectro = np.fft.fft(sinal)
-
-    mascara = np.abs(frequencias) <= frequencia_corte
-
-    sinal_filtrado = np.real(
-        np.fft.ifft(espectro * mascara)
-    )
-
-    return sinal_filtrado
-
 def calcular_snr(mensagem_original, mensagem_recuperada):
 
     erro = mensagem_recuperada - mensagem_original
@@ -136,8 +112,9 @@ def calcular_snr(mensagem_original, mensagem_recuperada):
     )
 
 def recuperar_mensagem(sinal, beta):
-    mensagem = demodular_fm(sinal, fs, fc, fm, beta, Ac)
-    mensagem = filtro_passa_baixas(mensagem, fs, fm)
+    mensagem = demodular_discriminador(
+        sinal, fs, fc, beta * fm, fm
+    )
     mensagem -= np.mean(mensagem)
     return mensagem
 
@@ -151,9 +128,7 @@ def validar_sem_ruido(plt, t, m):
         # Modulação
         s_fm = modular_fm(t, fc, fm, beta, Ac)
         # Demodulação
-        m_rec = demodular_fm(
-            s_fm, fs, fc, fm, beta, Ac
-        )
+        m_rec = recuperar_mensagem(s_fm, beta)
         # Erro de reconstrução
         erro = m_rec - m
         rmse = np.sqrt(np.mean(erro**2))
