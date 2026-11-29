@@ -207,8 +207,11 @@ def main():
 
     args = parser.parse_args()
 
-    pasta = Path("resultados")
-    pasta.mkdir(exist_ok=True)
+    simular(args.audio, Path("resultados"), args.sem_janelas)
+
+
+def simular(audio, pasta, sem_janelas=True):
+    pasta.mkdir(parents=True, exist_ok=True)
 
     linhas = []
     bessel = []
@@ -457,9 +460,9 @@ def main():
     # 3. AUDIO: MODULACAO ESTREITA E LARGA
     # ======================================
 
-    if args.audio.exists():
+    if audio.exists():
 
-        m = carregar_audio(args.audio)
+        m = carregar_audio(audio)
 
         t = np.arange(len(m)) / FS
 
@@ -475,7 +478,7 @@ def main():
             np.cumsum(p) / p.sum(), 0.99
         )]
 
-        print("\nArquivo de audio:", args.audio)
+        print("\nArquivo de audio:", audio)
 
         print(
             f"Duracao analisada: {len(m) / FS:.2f} s"
@@ -509,7 +512,7 @@ def main():
         )
 
         fig.suptitle(
-            f"Modulacao FM do audio: {args.audio.name}",
+            f"Modulacao FM do audio: {audio.name}",
             fontsize=15
         )
 
@@ -722,7 +725,7 @@ def main():
         )
 
         fig.suptitle(
-            f"Mensagem de audio: {args.audio.name}",
+            f"Mensagem de audio: {audio.name}",
             fontsize=15
         )
 
@@ -845,7 +848,7 @@ def main():
     else:
 
         print(
-            f"Audio nao encontrado: {args.audio}. "
+            f"Audio nao encontrado: {audio}. "
             "Apenas o tom foi simulado."
         )
 
@@ -949,7 +952,7 @@ def main():
         pasta.resolve()
     )
 
-    if not args.sem_janelas:
+    if not sem_janelas:
         plt.show()
 
     plt.close("all")

@@ -1,0 +1,165 @@
+
+Beta = 1
+Desvio de frequência: 1000 Hz
+Banda de Carson: 4000 Hz
+RMSE: 1.009679e-12
+
+Beta = 5
+Desvio de frequência: 5000 Hz
+Banda de Carson: 12000 Hz
+RMSE: 3.535913e-13
+
+Simulacao com ruido - Beta = 1
+SNR desejada: 15.00 dB
+SNR obtida: 15.00 dB
+
+Simulacao com ruido - Beta = 5
+SNR desejada: 15.00 dB
+SNR obtida: 15.00 dB
+
+Demodulacao com ruido - Beta = 1
+SNR de entrada: 15.00 dB
+SNR de saida: 22.72 dB
+SNR de saida teorica: 22.78 dB
+Ganho experimental: 7.72 dB
+Ganho teorico: 7.78 dB
+SNR sem ruido com filtros: 46.13 dB
+
+Demodulacao com ruido - Beta = 5
+SNR de entrada: 15.00 dB
+SNR de saida: 40.88 dB
+SNR de saida teorica: 41.53 dB
+Ganho experimental: 25.88 dB
+Ganho teorico: 26.53 dB
+SNR sem ruido com filtros: 50.44 dB
+
+Iniciando varredura para Beta = 1
+Beta = 1 | Entrada = -10 dB | Saida =  -4.16 dB
+Beta = 1 | Entrada =  -9 dB | Saida =  -3.97 dB
+Beta = 1 | Entrada =  -8 dB | Saida =  -3.95 dB
+Beta = 1 | Entrada =  -7 dB | Saida =  -3.92 dB
+Beta = 1 | Entrada =  -6 dB | Saida =  -3.72 dB
+Beta = 1 | Entrada =  -5 dB | Saida =  -3.30 dB
+Beta = 1 | Entrada =  -4 dB | Saida =  -3.08 dB
+Beta = 1 | Entrada =  -3 dB | Saida =  -2.44 dB
+Beta = 1 | Entrada =  -2 dB | Saida =  -1.65 dB
+Beta = 1 | Entrada =  -1 dB | Saida =  -1.10 dB
+Beta = 1 | Entrada =   0 dB | Saida =  -0.25 dB
+Beta = 1 | Entrada =   1 dB | Saida =   0.79 dB
+Beta = 1 | Entrada =   2 dB | Saida =   2.28 dB
+Beta = 1 | Entrada =   3 dB | Saida =   3.69 dB
+Beta = 1 | Entrada =   4 dB | Saida =   5.06 dB
+Beta = 1 | Entrada =   5 dB | Saida =   8.53 dB
+Beta = 1 | Entrada =   6 dB | Saida =  10.94 dB
+Beta = 1 | Entrada =   7 dB | Saida =  12.67 dB
+Beta = 1 | Entrada =   8 dB | Saida =  15.62 dB
+Beta = 1 | Entrada =   9 dB | Saida =  16.54 dB
+Beta = 1 | Entrada =  10 dB | Saida =  17.67 dB
+Beta = 1 | Entrada =  11 dB | Saida =  18.75 dB
+Beta = 1 | Entrada =  12 dB | Saida =  19.63 dB
+Beta = 1 | Entrada =  13 dB | Saida =  20.50 dB
+Beta = 1 | Entrada =  14 dB | Saida =  21.89 dB
+Beta = 1 | Entrada =  15 dB | Saida =  22.79 dB
+Beta = 1 | Entrada =  16 dB | Saida =  23.61 dB
+Beta = 1 | Entrada =  17 dB | Saida =  24.80 dB
+Beta = 1 | Entrada =  18 dB | Saida =  25.68 dB
+Beta = 1 | Entrada =  19 dB | Saida =  26.82 dB
+Beta = 1 | Entrada =  20 dB | Saida =  27.84 dB
+Beta = 1 | Entrada =  21 dB | Saida =  28.79 dB
+Beta = 1 | Entrada =  22 dB | Saida =  29.66 dB
+Beta = 1 | Entrada =  23 dB | Saida =  30.54 dB
+Beta = 1 | Entrada =  24 dB | Saida =  31.73 dB
+Beta = 1 | Entrada =  25 dB | Saida =  32.52 dB
+Beta = 1 | Entrada =  26 dB | Saida =  33.49 dB
+Beta = 1 | Entrada =  27 dB | Saida =  34.53 dB
+Beta = 1 | Entrada =  28 dB | Saida =  35.51 dB
+Beta = 1 | Entrada =  29 dB | Saida =  36.56 dB
+Beta = 1 | Entrada =  30 dB | Saida =  36.99 dB
+Beta = 1 | Entrada =  31 dB | Saida =  38.09 dB
+Beta = 1 | Entrada =  32 dB | Saida =  38.90 dB
+Beta = 1 | Entrada =  33 dB | Saida =  39.57 dB
+Beta = 1 | Entrada =  34 dB | Saida =  40.47 dB
+Beta = 1 | Entrada =  35 dB | Saida =  40.93 dB
+
+Iniciando varredura para Beta = 5
+Beta = 5 | Entrada = -10 dB | Saida =  -0.45 dB
+Beta = 5 | Entrada =  -9 dB | Saida =  -0.17 dB
+Beta = 5 | Entrada =  -8 dB | Saida =   0.01 dB
+Beta = 5 | Entrada =  -7 dB | Saida =   0.38 dB
+Beta = 5 | Entrada =  -6 dB | Saida =   0.47 dB
+Beta = 5 | Entrada =  -5 dB | Saida =   1.03 dB
+Beta = 5 | Entrada =  -4 dB | Saida =   1.50 dB
+Beta = 5 | Entrada =  -3 dB | Saida =   2.38 dB
+Beta = 5 | Entrada =  -2 dB | Saida =   2.73 dB
+Beta = 5 | Entrada =  -1 dB | Saida =   3.85 dB
+Beta = 5 | Entrada =   0 dB | Saida =   4.93 dB
+Beta = 5 | Entrada =   1 dB | Saida =   6.54 dB
+Beta = 5 | Entrada =   2 dB | Saida =   8.32 dB
+Beta = 5 | Entrada =   3 dB | Saida =  10.28 dB
+Beta = 5 | Entrada =   4 dB | Saida =  13.24 dB
+Beta = 5 | Entrada =   5 dB | Saida =  15.97 dB
+Beta = 5 | Entrada =   6 dB | Saida =  19.13 dB
+Beta = 5 | Entrada =   7 dB | Saida =  23.54 dB
+Beta = 5 | Entrada =   8 dB | Saida =  26.43 dB
+Beta = 5 | Entrada =   9 dB | Saida =  34.10 dB
+Beta = 5 | Entrada =  10 dB | Saida =  36.32 dB
+Beta = 5 | Entrada =  11 dB | Saida =  37.19 dB
+Beta = 5 | Entrada =  12 dB | Saida =  38.18 dB
+Beta = 5 | Entrada =  13 dB | Saida =  39.18 dB
+Beta = 5 | Entrada =  14 dB | Saida =  40.19 dB
+Beta = 5 | Entrada =  15 dB | Saida =  41.31 dB
+Beta = 5 | Entrada =  16 dB | Saida =  42.05 dB
+Beta = 5 | Entrada =  17 dB | Saida =  43.11 dB
+Beta = 5 | Entrada =  18 dB | Saida =  43.45 dB
+Beta = 5 | Entrada =  19 dB | Saida =  44.46 dB
+Beta = 5 | Entrada =  20 dB | Saida =  45.01 dB
+Beta = 5 | Entrada =  21 dB | Saida =  45.87 dB
+Beta = 5 | Entrada =  22 dB | Saida =  46.58 dB
+Beta = 5 | Entrada =  23 dB | Saida =  46.86 dB
+Beta = 5 | Entrada =  24 dB | Saida =  47.42 dB
+Beta = 5 | Entrada =  25 dB | Saida =  48.02 dB
+Beta = 5 | Entrada =  26 dB | Saida =  48.58 dB
+Beta = 5 | Entrada =  27 dB | Saida =  48.93 dB
+Beta = 5 | Entrada =  28 dB | Saida =  49.14 dB
+Beta = 5 | Entrada =  29 dB | Saida =  49.07 dB
+Beta = 5 | Entrada =  30 dB | Saida =  49.46 dB
+Beta = 5 | Entrada =  31 dB | Saida =  49.57 dB
+Beta = 5 | Entrada =  32 dB | Saida =  49.90 dB
+Beta = 5 | Entrada =  33 dB | Saida =  49.95 dB
+Beta = 5 | Entrada =  34 dB | Saida =  50.17 dB
+Beta = 5 | Entrada =  35 dB | Saida =  50.22 dB
+
+Varredura de SNR concluida!
+
+============================================================
+ANALISE FINAL DOS RESULTADOS
+============================================================
+
+Beta = 1
+Efeito limiar: 8.00 dB
+SNR limite sem ruido: 46.13 dB
+
+Comparacao para entrada de 35 dB:
+SNR teorica ideal: 42.78 dB
+SNR experimental: 40.93 dB
+SNR teorica corrigida: 41.13 dB
+Erro da previsao corrigida: 0.20 dB
+
+Beta = 5
+Efeito limiar: 10.00 dB
+SNR limite sem ruido: 50.44 dB
+
+Comparacao para entrada de 35 dB:
+SNR teorica ideal: 61.53 dB
+SNR experimental: 50.22 dB
+SNR teorica corrigida: 50.11 dB
+Erro da previsao corrigida: 0.11 dB
+Grafico salvo: 06_fm_validacao.png
+Grafico salvo: 07_fm_awgn.png
+Grafico salvo: 08_fm_demodulacao_ruido.png
+Grafico salvo: 09_fm_curvas_snr.png
+Grafico salvo: 10_fm_teoria_corrigida.png
+Tabela salva: snr_beta_1.csv
+Tabela salva: snr_beta_5.csv
+
+Todos os resultados foram salvos!

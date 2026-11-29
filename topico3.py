@@ -28,8 +28,7 @@ def demodular_discriminador(
     frequencia_amostragem,
     frequencia_portadora,
     desvio_frequencia,
-    banda_mensagem,
-    retornar_etapas=False
+    banda_mensagem
 ):
 
     # ======================================
@@ -108,21 +107,10 @@ def demodular_discriminador(
 
     espectro_mensagem[frequencias > banda_mensagem] = 0
 
-    mensagem_filtrada = np.fft.irfft(
+    return np.fft.irfft(
         espectro_mensagem,
         n=len(mensagem_recuperada)
     )
-
-    if retornar_etapas:
-        return {
-            "sinal_limitado": sinal_limitado,
-            "derivada": derivada,
-            "envelope": envelope_derivada,
-            "mensagem_sem_filtro": mensagem_recuperada,
-            "mensagem_recuperada": mensagem_filtrada
-        }
-
-    return mensagem_filtrada
 
 
 # ==========================================

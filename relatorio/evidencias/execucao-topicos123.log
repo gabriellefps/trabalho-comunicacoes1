@@ -1,0 +1,27 @@
+
+Arquivo de audio: audio.wav
+Duracao analisada: 4.78 s
+Banda efetiva do audio filtrado: 1099.7 Hz
+Trecho visualizado: 1.016 s a 1.116 s
+
+=================================================================
+RESULTADOS DA SIMULACAO FM
+=================================================================
+tom   | beta= 0.3 | B99=  2.00 kHz | Carson=  2.60 kHz
+tom   | beta=   1 | B99=  4.00 kHz | Carson=  4.00 kHz
+tom   | beta=   5 | B99= 12.00 kHz | Carson= 12.00 kHz
+tom   | beta=  10 | B99= 24.00 kHz | Carson= 22.00 kHz
+audio | beta= 0.3 | B99=  0.98 kHz | Carson=  7.80 kHz
+audio | beta=   5 | B99= 15.03 kHz | Carson= 36.00 kHz
+=================================================================
+
+TOPICO 3: ERRO DA DEMODULACAO SEM RUIDO
+Medicao nos 90% centrais, sem ajuste de ganho.
+tom   | beta= 0.3 | RMSE=1.293e-12 | Erro relativo=0.0000%
+tom   | beta=   1 | RMSE=9.934e-13 | Erro relativo=0.0000%
+tom   | beta=   5 | RMSE=3.313e-13 | Erro relativo=0.0000%
+tom   | beta=  10 | RMSE=6.316e-13 | Erro relativo=0.0000%
+audio | beta= 0.3 | RMSE=2.763e-03 | Erro relativo=2.0139%
+audio | beta=   5 | RMSE=2.761e-03 | Erro relativo=2.0125%
+
+Resultados salvos em: /tmp/com1-revisao/resultados
