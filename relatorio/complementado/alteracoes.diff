@@ -1,0 +1,210 @@
+--- main_original.tex
++++ main.tex
+@@ -74,7 +74,7 @@
+             Gabrielle Fernandes Palhares de Sousa
+             -- 122145186\\[0.2cm]
+ 
+-            Victor Cruz -- [DRE]
++            Victor Cruz -- 123702648
+ 
+         \end{flushleft}
+     \end{minipage}
+@@ -89,6 +89,7 @@
+ \end{titlepage}
+ 
+ \restoregeometry
++\raggedbottom
+ \pagenumbering{arabic}
+ \hypersetup{pageanchor=true}
+ 
+@@ -115,6 +116,8 @@
+ investigated the discrepancies observed for real
+ audio signals.
+ 
++A derivative-and-envelope discriminator was implemented
++and validated for both the tone and voice messages.
+ The performance under AWGN was also evaluated,
+ confirming the theoretical FM gain and the
+ threshold effect. Receiver bandwidth distortion
+@@ -345,6 +348,34 @@
+ 0 e 5 para o áudio, com passo de 0,25,
+ incluindo os índices específicos do experimento.
+ 
++
++\subsection{Demodulador discriminador}
++
++O receptor de \texttt{topico3.py} aplica limitação de
++amplitude, derivada, detector de envelope e
++passa-baixas. Para a entrada real $r(t)$, obtém-se
++$a(t)=|r(t)+j\mathcal H\{r(t)\}|$ pela transformada
++de Hilbert e limita-se a amplitude por
++$u(t)=r(t)/\max\{a(t),10^{-12}\}$.
++A derivada é calculada por FFT, multiplicando
++cada componente por $j2\pi f$. Seu envelope é
++$E_d(t)=|u'(t)+j\mathcal H\{u'(t)\}|$.
++Com frequência instantânea positiva e separação
++espectral adequada, $E_d(t)\approx2\pi[f_c+\Delta f\,m(t)]$.
++A recuperação é dada por
++\begin{equation}
++\widehat m(t)=\operatorname{LPF}_{B_m}
++\left\{\frac{E_d(t)/(2\pi)-f_c}{\Delta f}\right\}.
++\end{equation}
++O passa-baixas ideal zera os pontos da FFT acima
++de $B_m$ (1 kHz no tom e 3 kHz na voz).
++O código verifica $f_c>\Delta f>0$ e a borda de
++Carson abaixo de $f_s/2$. Hilbert, derivada e
++filtragem usam o registro inteiro: trata-se de
++processamento offline, sujeito à periodicidade
++implícita da FFT e a erros nas bordas.
++A validação sem ruído dispensa o passa-faixa de entrada.
++
+ % ==========================================
+ \section{Resultados e discussão}
+ % ==========================================
+@@ -520,6 +551,46 @@
+ pico, não sendo possível atribuir a diferença
+ exclusivamente às pausas.
+ 
++
++\subsection{Validação do discriminador sem ruído}
++
++A mensagem recuperada foi comparada com a original
++sem ajuste de ganho. Descartaram-se 5\% de cada
++borda, usando os 90\% centrais para reduzir os
++efeitos da extensão periódica da FFT. Mediram-se
++$\mathrm{RMSE}=\sqrt{\langle(\widehat m-m)^2\rangle}$ e
++o erro relativo $100\,\mathrm{RMSE}/\sqrt{\langle m^2\rangle}$.
++
++\begin{table}[H]
++\centering
++\caption{Validação sem ruído nos 90\% centrais.}
++\small
++\begin{tabular}{lccc}
++\toprule
++Mensagem & $\beta$ & RMSE & Erro (\%) \\
++\midrule
++Tom & 0,3; 1; 5; 10 & $<1{,}3\cdot10^{-12}$ & $<2\cdot10^{-10}$ \\
++Voz & 0,3 & $2{,}763\cdot10^{-3}$ & 2,014 \\
++Voz & 5 & $2{,}761\cdot10^{-3}$ & 2,012 \\
++\bottomrule
++\end{tabular}
++\label{tab:discriminador}
++\end{table}
++
++O erro da voz foi investigado aplicando diretamente
++à mensagem o corte ideal de 3 kHz, sem modulação
++nem demodulação. Obtiveram-se RMSE
++$2{,}761\cdot10^{-3}$ e erro relativo de 2,013\%,
++praticamente iguais aos da Tabela~\ref{tab:discriminador}.
++Isso indica que a remoção das componentes residuais
++acima de 3 kHz, ainda presentes após o Butterworth,
++explica quase todo o erro. Integração numérica e
++bordas podem contribuir para a diferença restante.
++Os quatro testes de \texttt{test\_topico3.py}
++passaram, incluindo derivada, recuperação de tons
++com amplitudes variadas, mensagem de duas frequências
++e rejeição de parâmetros incompatíveis.
++
+ % ==========================================
+ % TOPICO 4 - RUIDO EM FM
+ % ==========================================
+@@ -579,6 +650,8 @@
+ O sinal modulado e o ruído foram submetidos
+ a um filtro passa-faixa ideal, implementado
+ por FFT e dimensionado pela regra de Carson.
++A SNR de entrada é medida após esse filtro,
++com $P_s$ igual à potência do sinal filtrado.
+ A potência do ruído filtrado foi ajustada
+ conforme a SNR desejada:
+ 
+@@ -599,10 +672,16 @@
+ \end{equation}
+ 
+ Realizou-se uma varredura da SNR de entrada
+-entre $-10$ e 35 dB, com passo de 1 dB
+-e cinco realizações de ruído por ponto,
+-utilizando uma semente fixa para garantir
+-a reprodutibilidade.
++entre $-10$ e 35 dB, com passo de 1 dB,
++registros de 0,2 s e cinco realizações de ruído
++por ponto. Calcula-se a média das potências de
++erro antes da conversão em dB, usando o registro
++tonal inteiro e removendo a média da saída.
++O gerador \texttt{default\_rng(42)} é inicializado
++uma única vez; as demonstrações anteriores
++consomem a mesma sequência antes da varredura.
++As demonstrações isoladas utilizam 1 s e uma
++realização de ruído por caso.
+ 
+ \subsection{Resultados e efeito limiar}
+ 
+@@ -641,6 +720,12 @@
+ \label{tab:resultados_fm_ruido}
+ \end{table}
+ 
++Na Tabela~\ref{tab:resultados_fm_ruido}, as saídas
++em 15 dB e os ganhos experimentais referem-se à
++demonstração de 1 s e uma realização. Os limiares
++e os valores em 35 dB provêm da varredura com
++cinco realizações de 0,2 s, também usada nas curvas.
++
+ Para SNR de entrada de 15 dB, os ganhos
+ experimentais apresentaram diferenças de
+ 0,06 dB e 0,65 dB em relação à teoria.
+@@ -731,6 +816,11 @@
+ Carson deve ser interpretada como uma estimativa,
+ considerando as características da mensagem e
+ o critério de potência adotado.
++
++O discriminador recuperou os tons com erro
++numérico e a voz com erro relativo próximo de
++2\%, explicado principalmente pelo corte ideal
++de 3 kHz do receptor.
+ 
+ Na presença de AWGN, o aumento do índice
+ de modulação proporcionou maior ganho de
+@@ -740,6 +830,32 @@
+ permitiu corrigir a previsão teórica,
+ reduzindo significativamente as
+ discrepâncias em condições de SNR elevada.
++
++
++\section*{Código e reprodutibilidade}
++
++O código está disponível em
++\url{https://github.com/gabriellefps/trabalho-comunicacoes1}.
++São necessários Python 3, NumPy, SciPy e Matplotlib.
++Na verificação local foram usados Python 3.10.12,
++NumPy 2.2.6, SciPy 1.15.3 e Matplotlib 3.10.9.
++Na raiz do repositório, executar:
++\begin{flushleft}
++\footnotesize
++\texttt{python3 fm-simulador.py --audio audio.wav --sem-janelas}\par
++\texttt{python3 topico4.py --sem-janelas}\par
++\texttt{python3 -m unittest test\_topico3.py}
++\end{flushleft}
++ Figuras, CSVs e áudios recuperados são
++salvos em \texttt{resultados/}; os arquivos da
++varredura ficam em \texttt{resultados/topico4/}.
++A reprodução da voz usa o \texttt{audio.wav}
++do repositório; música e áudio sintético exigem
++os respectivos arquivos usados pelo grupo.
++A comparação direta das raias da FFT pressupõe
++$f_cT$ e $f_mT$ inteiros. Alterações ao vivo devem
++respeitar essa coerência, Nyquist e $f_c>\Delta f$;
++os parâmetros dos dois simuladores são independentes.
+ 
+ % ==========================================
+ \section*{Declaração de uso de IA}
+@@ -759,7 +875,10 @@
+ na implementação e integração do estudo
+ de ruído em FM, cujos resultados foram
+ verificados por simulações locais e
+-comparações teóricas.
++comparações teóricas. Nesta complementação, o Codex
++auxiliou na descrição e validação do discriminador,
++na explicitação dos ensaios de ruído e na revisão
++das instruções de reprodução.
+ 
+ % ==========================================
+ % REFERENCIAS

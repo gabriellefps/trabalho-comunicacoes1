@@ -1,0 +1,84 @@
+RELATÓRIO T3 — ARQUIVOS E VERIFICAÇÃO
+
+OVERLEAF
+Importe relatorio-overleaf.zip como novo projeto. O documento principal é
+main.tex; selecione XeLaTeX no menu de compilador. Não há bibliografia
+externa nem arquivos .sty próprios. O ZIP inclui figuras PDF, PNG e o
+logotipo. A compilação local usa Tectonic, com o mesmo motor XeTeX.
+O número de páginas foi conferido no PDF local final.
+
+main.md é o texto revisado, com tabelas e quebras de página em LaTeX para
+preservar a composição. main_original.md preserva integralmente o texto
+recebido. Para ajustes no Overleaf, edite main.tex e mantenha o teto de
+seis páginas, incluindo identificação e referências. Para editar a fonte
+Markdown localmente, rode python3 relatorio/gerar_latex.py após modificar
+main.md; isso substitui main.tex, que deve ser compilado novamente.
+
+COBERTURA DO ENUNCIADO
+- Abstract, Introdução e previsões: página 1.
+- Descrição do simulador, parâmetros e experimento espectral: página 2.
+- Tarefa 1: Bessel para quatro índices (p. 2) e voz estreita/larga (p. 3).
+- Tarefa 2: B99 e Carson em função de beta (p. 3).
+- Tarefa 3: implementação por derivada + envelope, métricas e figura (p. 4).
+- Tarefa 4: AWGN, ganho, dois índices e limiar (p. 5–6).
+- Discrepâncias e testes de hipóteses: páginas 3, 4 e 6.
+- Conclusões, repositório, reprodução, uso de IA e referências: página 6.
+
+PRINCIPAIS CORREÇÕES DO RELATÓRIO
+1. Acrescentado Abstract e substituída a capa isolada por identificação compacta.
+2. Acrescentadas metodologia e validação quantitativa do discriminador.
+3. Explicitada a SNR medida após o passa-faixa, necessária para o ganho usado.
+4. Distintos os ensaios de uma realização/1 s das curvas de cinco realizações/0,2 s.
+   A tabela usa agora a mesma média das curvas: saídas de 22,79 e 41,31 dB
+   a 15 dB de entrada. 22,72 e 40,88 dB são valores corretos da demonstração
+   isolada, mas não a média das curvas.
+5. Confirmado que o recorte de 1 a 2 s pode ser feito com ganho fixo e pico 1.
+   A banda para beta=5 é 22,410 kHz; o texto anterior arredondava a 22,41 kHz.
+6. Retiradas medições de música e áudio sintético: não há os respectivos
+   arquivos de entrada nem resultados rastreáveis no material fornecido.
+   Um único áudio é suficiente para a tarefa T3, conforme o enunciado.
+7. Acrescentado teste que isola o corte ideal em 3 kHz como causa principal
+   do erro de aproximadamente 2% da voz recuperada.
+8. Incluídos link do GitHub, ambiente, comandos, limites do receptor offline
+   e da alteração de frequências na apresentação.
+9. Referência ao material de ângulo atribuída no original não foi usada como
+   se tivesse sido consultada; foram incluídas referências verificáveis.
+10. As figuras foram redesenhadas a partir dos dados para ficarem legíveis
+    em seis páginas. As amplitudes e curvas mantêm os resultados numéricos.
+
+VERIFICAÇÕES REALIZADAS
+Os scripts de simulação não foram modificados. Foram executados em cópia
+isolada em /tmp para preservar os resultados existentes do projeto:
+python3 fm-simulador.py --sem-janelas
+python3 topico4.py --sem-janelas
+python3 -m unittest test_topico3.py -v
+
+Os quatro testes passaram e as duas simulações terminaram. CSVs e logs
+estão em evidencias/. Diferenças no último dígito dos erros próximos da
+precisão de máquina são esperadas entre ambientes.
+
+Para reproduzir as hipóteses e figuras compactas a partir da raiz do projeto:
+MPLCONFIGDIR=/tmp/com1-mpl python3 relatorio/reproduzir_analises.py
+O script lê os CSVs em evidencias/ e audio.wav, e salva hipoteses.json.
+Para resultados atualizados, execute os simuladores e substitua os CSVs em
+evidencias/ pelos novos resultados antes de recriar as figuras e o texto.
+
+REVISÃO DO CÓDIGO: LIMITAÇÃO CONFIRMADA
+fm-simulador.py lê uma única posição da FFT para cada raia e usa uma
+asserção de erro <1e-8. Com FM=1000,5 Hz e janela de 1 s, beta=3, a leitura
+tem erro ~0,123 e interrompe o programa. Isso é vazamento espectral, não
+falha da equação de FM. Para esse caso particular, 2 s alinham a grade;
+frequências arbitrárias exigem duração coerente ou outro estimador de
+amplitude. A limitação foi documentada, sem alterar o código analisado.
+Os parâmetros de fm-simulador.py e topico4.py não se sincronizam entre si.
+
+PENDÊNCIAS EXTERNAS À REDAÇÃO
+- Confirmar que a revisão analisada e os arquivos necessários estão no GitHub
+  e acessíveis ao professor. O endereço foi obtido do remote local; não foi
+  verificado nem atualizado o estado remoto.
+- O grupo deve conferir a declaração de IA e conseguir explicar as etapas.
+- Preparar e ensaiar a apresentação de 15 minutos e alterações de parâmetros.
+- O enunciado indica entrega por e-mail até 24h de 29/11 e apresentações em
+  30/11 e 02/12. Esta revisão não enviou e-mail nem fez publicação no GitHub.
+- Não é possível garantir nota ou resultado da arguição oral; o relatório
+  cobre os itens documentais e experimentais verificados no material local.

@@ -77,3 +77,50 @@ Para verificar o discriminador:
 ```bash
 python3 -m unittest test_topico3.py
 ```
+
+## Tópico 4 — FM com AWGN
+
+```bash
+python3 topico4.py --sem-janelas
+```
+
+O estudo usa β = 1 e 5, SNR de entrada após o passa-faixa e cinco
+realizações por ponto. As curvas e os CSVs ficam em `resultados/topico4/`.
+
+## Relatório atualizado
+
+O relatório atual está em [`relatorio/main.pdf`](relatorio/main.pdf).
+Mantém a capa e o texto em duas colunas, com a descrição e a validação
+do discriminador, o estudo de ruído e as instruções de reprodução.
+
+Edite [`relatorio/main.md`](relatorio/main.md) para alterar o conteúdo e
+[`relatorio/preambulo.tex`](relatorio/preambulo.tex) para alterar a formatação.
+O Markdown usa LaTeX nas equações, tabelas, figuras e capa. Depois execute:
+
+```bash
+python3 relatorio/gerar_latex.py
+tectonic relatorio/main.tex
+```
+
+O primeiro comando gera `relatorio/main.tex` e `relatorio/relatorio-overleaf.zip`.
+O segundo compila o PDF e exige Tectonic instalado. No Overleaf, importe o
+ZIP, selecione `main.tex` como documento principal e use XeLaTeX. Alterações
+diretas em `main.tex` são substituídas quando o gerador é executado novamente.
+Confira se o PDF continua com até seis páginas após alterações de conteúdo.
+
+Para reproduzir os controles do recorte de 1 a 2 s e do corte ideal em 3 kHz:
+
+```bash
+python3 relatorio/reproduzir_analises.py
+```
+
+Esse script usa `audio.wav` e os CSVs em `relatorio/evidencias/`, gera
+`relatorio/evidencias/hipoteses.json` e recria figuras auxiliares. Após
+mudar a simulação, atualize os CSVs de evidências antes de executar os
+controles; suas verificações correspondem aos parâmetros e ao WAV do relatório.
+
+As pastas `relatorio/complementado/` e `relatorio/versoes_anteriores/`
+preservam versões anteriores; não são usadas pelo gerador atual.
+Os resultados de música e áudio sintético foram mantidos conforme o
+relatório original e dependem dos respectivos arquivos usados pelo grupo,
+que não estão incluídos nesta cópia do projeto.

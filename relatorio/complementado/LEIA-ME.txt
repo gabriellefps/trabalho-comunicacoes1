@@ -1,0 +1,46 @@
+RELATÓRIO ORIGINAL COMPLEMENTADO
+
+Esta versão parte do LaTeX original enviado no anexo da conversa.
+Preserva capa, duas colunas, seções originais, Abstract em inglês, figuras,
+tabelas, resultados de música e áudio sintético e valores originais de SNR.
+
+ALTERAÇÕES PONTUAIS
+- DRE de Victor preenchido: 123702648.
+- Uma frase no Abstract registra a implementação e a validação do discriminador.
+- Subseção 3.3: limitador, derivada espectral, envelope por Hilbert,
+  recuperação da mensagem, passa-baixas e condições de funcionamento.
+- Subseção 4.5: validação sem ruído, tabela de RMSE/erro relativo para tom
+  e voz, descarte de 5% de cada borda e teste do corte ideal em 3 kHz.
+- Subseção 5.2: SNR de entrada após o passa-faixa, registros de 0,2 s,
+  média das cinco potências de erro, semente 42 e demonstrações de 1 s.
+- Subseção 5.3: identificação dos valores da tabela como demonstração
+  isolada em 15 dB e varredura em 35 dB. Os números não foram substituídos.
+- Conclusões: uma frase acrescenta o resultado da demodulação.
+- Código e reprodutibilidade: repositório informado pelo usuário,
+  dependências, comandos de execução e restrições de parâmetros.
+- Declaração de IA: acrescentado o auxílio nesta complementação.
+- Ajuste de composição: raggedbottom evita esticar os espaços verticais
+  para alinhar artificialmente o rodapé das colunas. Fontes e margens
+  originais foram mantidas.
+
+OVERLEAF
+Importe relatorio-original-complementado.zip como novo projeto.
+Selecione main.tex como documento principal e XeLaTeX como compilador.
+O pacote inclui as seis imagens utilizadas pelo original.
+
+VERIFICAÇÃO
+O PDF final tem 6 páginas A4 no total: capa + 5 páginas de conteúdo.
+Foi compilado localmente com Tectonic/XeTeX e as seis páginas foram
+inspecionadas visualmente. Não há referências indefinidas nem caixas
+com conteúdo ultrapassando a largura disponível (Overfull).
+O destino clicável do link do GitHub foi conferido no PDF.
+
+Os resultados acrescentados vêm da verificação local anterior dos
+simuladores sem alteração: relatorio/evidencias/ contém métricas e logs.
+Os arquivos de simulação não foram modificados nesta complementação.
+Os resultados de música e áudio sintético foram mantidos conforme o
+original e dependem dos arquivos usados pelo grupo para reprodução;
+esses arquivos não estavam disponíveis para validação independente.
+
+main_original.tex preserva o anexo original; alteracoes.diff mostra as
+alterações. Ambos ficam na pasta de entrega, fora do ZIP de importação.

@@ -1,0 +1,58 @@
+RELATÓRIO ATUAL — FONTES E GERAÇÃO
+
+Os arquivos principais são os desta pasta, sem entrar nas subpastas de
+versões anteriores. O modelo preserva a capa original e duas colunas.
+
+FONTES
+- main.md: conteúdo atual; equações, tabelas, figuras e capa usam LaTeX.
+- preambulo.tex: classe, pacotes, margens e formatação do modelo original.
+- figuras/: imagens usadas pelo relatório, além de figuras auxiliares.
+- gerar_latex.py: converte os títulos Markdown e monta o LaTeX e o ZIP.
+
+GERAÇÃO, NA RAIZ DO PROJETO
+python3 relatorio/gerar_latex.py
+tectonic relatorio/main.tex
+
+O primeiro comando usa apenas a biblioteca padrão do Python e gera
+main.tex e relatorio-overleaf.zip. O segundo exige Tectonic instalado e
+gera main.pdf. Não edite main.tex como fonte principal: o gerador o
+substitui pelo conteúdo de main.md e preambulo.tex.
+
+OVERLEAF
+Importe relatorio-overleaf.zip, selecione main.tex e use XeLaTeX.
+O pacote inclui o LaTeX, as fontes editáveis, o gerador e as seis imagens
+utilizadas no documento. O Overleaf compila diretamente main.tex; a
+conversão do Markdown é feita localmente pelo Python.
+
+CONTEÚDO SINCRONIZADO
+- Capa original, duas colunas, Abstract em inglês e DRE 123702648.
+- Método e validação do discriminador por derivada e envelope.
+- Tabela e valores originais de SNR, com identificação das realizações.
+- Repositório, dependências e comandos de reprodução.
+- Recorte de voz descrito com ganho fixo, sem refiltragem ou renormalização;
+  RMS do recorte arredondado para 0,2086.
+- Limiares qualificados como estimativas operacionais na grade de 1 dB.
+- Comando para os testes adicionais de recorte e corte ideal em 3 kHz.
+- Restrição da comparação com Bessel à faixa da FFT unilateral.
+
+CONTROLES ADICIONAIS
+python3 relatorio/reproduzir_analises.py
+
+O script reproduz o recorte de 1 a 2 s e o corte ideal aplicado diretamente
+à mensagem, salvando as métricas em evidencias/hipoteses.json. Usa o WAV
+do projeto e os CSVs já presentes em evidencias/. Para novos resultados,
+execute os simuladores e atualize as evidências antes de recriar figuras;
+os asserts do script verificam o caso específico documentado no relatório.
+
+VERSÕES ANTERIORES
+complementado/ contém a versão complementada anterior à sincronização.
+versoes_anteriores/reestruturado/ preserva a antiga versão em uma coluna.
+main_original.md preserva o Markdown inicialmente enviado pelo usuário.
+Esses arquivos não são usados na geração atual.
+
+LIMITES DA REPRODUÇÃO
+Os dados de música e áudio sintético foram preservados conforme o original;
+sua reprodução independente depende dos arquivos usados pelo grupo, que
+não estão disponíveis nesta cópia. As figuras originais foram mantidas.
+As restrições de frequência do simulador foram documentadas, sem alterar
+os scripts principais de simulação. Não houve commit nem publicação remota.

@@ -1,0 +1,33 @@
+{
+  "banda_efetiva_Hz": 1099.6791294642858,
+  "duracao_s": 4.778666666666667,
+  "rms_completo": 0.13015182490723232,
+  "rms_recorte": 0.2085676851835178,
+  "pico_recorte": 1.0,
+  "recortes": [
+    {
+      "trecho": "completo",
+      "beta": 0.3,
+      "B99_Hz": 981.6545758928551
+    },
+    {
+      "trecho": "completo",
+      "beta": 5,
+      "B99_Hz": 15033.27287946429
+    },
+    {
+      "trecho": "recorte_1a2s_ganho_fixo",
+      "beta": 0.3,
+      "B99_Hz": 1472.0
+    },
+    {
+      "trecho": "recorte_1a2s_ganho_fixo",
+      "beta": 5,
+      "B99_Hz": 22410.0
+    }
+  ],
+  "corte_ideal_direto": {
+    "rmse": 0.002760774208745,
+    "erro_relativo_percentual": 2.0125134594155782
+  }
+}
