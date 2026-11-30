@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">FM: índice de modulação, largura de banda e ruído</title>
+  <desc id="descricao">Trabalho T3 de Comunicações I da UFRJ, novembro de 2026. Capa em azul e fundo claro, inspirada nos slides do grupo.</desc>
+  <rect width="1200" height="360" rx="16" fill="#eae7e3"/>
+  <g fill="#383f8f">
+    <path d="M0 0C37 26 57 77 44 121C36 148 17 159 0 166Z"/>
+    <path d="M1200 0V79C1171 76 1124 89 1114 63C1100 28 1175 33 1200 0Z"/>
+    <path d="M0 360C58 340 94 340 141 305C186 272 224 286 241 360Z"/>
+    <path d="M987 360C1077 335 1118 281 1200 266V360Z"/>
+  </g>
+  <g fill="#383f8f" font-family="Poppins, 'DejaVu Sans', Arial, sans-serif">
+    <text x="80" y="70" font-size="16" font-weight="700" letter-spacing="2">UFRJ · COMUNICAÇÕES I · TRABALHO T3</text>
+    <text x="80" y="157" font-size="55" font-weight="800">FM: índice de modulação,</text>
+    <text x="80" y="225" font-size="55" font-weight="800">largura de banda e ruído</text>
+    <text x="80" y="273" font-size="19">Simulação, análise e experimentação interativa em Python</text>
+    <text x="960" y="320" text-anchor="end" font-size="14">NOVEMBRO · 2026</text>
+  </g>
+</svg>
